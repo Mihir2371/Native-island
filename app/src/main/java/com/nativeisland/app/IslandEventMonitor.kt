@@ -131,8 +131,8 @@ class IslandEventMonitor(private val context: Context, private val onEvent: (Str
             addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
             addAction(AudioManager.RINGER_MODE_CHANGED_ACTION)
             addAction(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED)
-            addAction(Intent.ACTION_USB_DEVICE_ATTACHED)
-            addAction(Intent.ACTION_USB_DEVICE_DETACHED)
+            addAction("android.hardware.usb.action.USB_DEVICE_ATTACHED")
+            addAction("android.hardware.usb.action.USB_DEVICE_DETACHED")
             addAction("android.hardware.usb.action.USB_STATE")
             addAction("android.net.wifi.WIFI_AP_STATE_CHANGED")
         }
