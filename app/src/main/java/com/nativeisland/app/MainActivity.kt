@@ -135,6 +135,10 @@ class MainActivity : Activity() {
         hero.addView(actionButton("Open accessibility settings") {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         })
+        hero.addView(space(8))
+        hero.addView(actionButton("Enable notification access") {
+            startActivity(Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"))
+        })
         content.addView(hero)
         sectionTitle("At a glance")
         val status = card()
@@ -159,11 +163,19 @@ class MainActivity : Activity() {
         divider(group)
         infoRow(group, "♧", "Accessibility overlay", "Draws above apps without reading screen content", 0xFF55C6C2.toInt())
         content.addView(group)
-        sectionTitle("More functionality")
+        sectionTitle("Notifications")
+        val notifications = card()
+        notifications.addView(label("Notification previews", 16f, white, true))
+        notifications.addView(space(5))
+        notifications.addView(label("Show incoming app notifications briefly in an expanded island card. Notification access is optional and can be revoked in Android settings.", 14f, muted))
+        notifications.addView(space(12))
+        notifications.addView(actionButton("Manage notification access") {
+            startActivity(Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"))
+        })
+        content.addView(notifications)
+        sectionTitle("Coming later")
         val note = card()
-        note.addView(label("This build is the visual foundation.", 16f, white, true))
-        note.addView(space(6))
-        note.addView(label("Live notifications, media controls, gestures and dynamic activity cards are not implemented yet.", 14f, muted))
+        note.addView(label("Media controls, calls, timers, navigation, gestures and dynamic activity cards are not implemented yet.", 14f, muted))
         content.addView(note)
     }
 

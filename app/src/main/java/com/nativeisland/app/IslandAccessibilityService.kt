@@ -6,7 +6,9 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.graphics.PixelFormat
-import android.os.Build\nimport android.os.Handler\nimport android.os.Looper
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.view.Gravity
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
@@ -14,7 +16,11 @@ import android.view.accessibility.AccessibilityEvent
 class IslandAccessibilityService : AccessibilityService() {
     companion object {
         const val PREFS = "native_island_settings"
-        const val ACTION_REFRESH = "com.nativeisland.app.REFRESH_ISLAND"\n        const val ACTION_NOTIFICATION = "com.nativeisland.app.SHOW_NOTIFICATION"\n        const val EXTRA_APP = "notification_app"\n        const val EXTRA_TITLE = "notification_title"\n        const val EXTRA_TEXT = "notification_text"
+        const val ACTION_REFRESH = "com.nativeisland.app.REFRESH_ISLAND"
+        const val ACTION_NOTIFICATION = "com.nativeisland.app.SHOW_NOTIFICATION"
+        const val EXTRA_APP = "notification_app"
+        const val EXTRA_TITLE = "notification_title"
+        const val EXTRA_TEXT = "notification_text"
         const val KEY_SHAPE = "shape"
         const val KEY_WIDTH = "width"
         const val KEY_HEIGHT = "height"
@@ -28,11 +34,23 @@ class IslandAccessibilityService : AccessibilityService() {
     private lateinit var windowManager: WindowManager
     private var islandView: IslandOverlayView? = null
     private var layoutParams: WindowManager.LayoutParams? = null
-    private var receiverRegistered = false\n    private val handler = Handler(Looper.getMainLooper())\n    private val clearNotification = Runnable { islandView?.clearNotification(); updateIsland() }
+    private var receiverRegistered = false
+    private val handler = Handler(Looper.getMainLooper())
+    private val clearNotification = Runnable { islandView?.clearNotification(); updateIsland() }
 
     private val refreshReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
-            updateIsland()
+            if (intent?.action == ACTION_NOTIFICATION) {
+                val app = intent.getStringExtra(EXTRA_APP).orEmpty()
+                val title = intent.getStringExtra(EXTRA_TITLE).orEmpty()
+                val text = intent.getStringExtra(EXTRA_TEXT).orEmpty()
+                islandView?.showNotification(app, title, text)
+                handler.removeCallbacks(clearNotification)
+                updateIsland()
+                handler.postDelayed(clearNotification, 4500L)
+            } else {
+                updateIsland()
+            }
         }
     }
 
@@ -52,8 +70,10 @@ class IslandAccessibilityService : AccessibilityService() {
 
     private fun updateIsland() {
         val preferences = getSharedPreferences(PREFS, MODE_PRIVATE)
-        val widthDp = preferences.getInt(KEY_WIDTH, 126).coerceIn(72, 300)
-        val heightDp = preferences.getInt(KEY_HEIGHT, 36).coerceIn(22, 100)
+        val widthDp = if (islandView?.hasNotification == true) {
+            minOf(340, (resources.displayMetrics.widthPixels / resources.displayMetrics.density).toInt() - 24).coerceAtLeast(220)
+        } else preferences.getInt(KEY_WIDTH, 126).coerceIn(72, 300)
+        val heightDp = if (islandView?.hasNotification == true) 104 else preferences.getInt(KEY_HEIGHT, 36).coerceIn(22, 100)
         val shape = preferences.getInt(KEY_SHAPE, SHAPE_PILL)
         val offsetX = preferences.getInt(KEY_X, 0)
         val offsetY = preferences.getInt(KEY_Y, 0)
@@ -102,7 +122,8 @@ class IslandAccessibilityService : AccessibilityService() {
     override fun onInterrupt() = Unit
 
     override fun onDestroy() {
-        handler.removeCallbacks(clearNotification)\n        if (receiverRegistered) {
+        handler.removeCallbacks(clearNotification)
+        if (receiverRegistered) {
             try {
                 unregisterReceiver(refreshReceiver)
             } catch (_: Exception) {
