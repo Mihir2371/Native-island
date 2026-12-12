@@ -139,6 +139,10 @@ class MainActivity : Activity() {
         hero.addView(actionButton("Enable notification access") {
             startActivity(Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"))
         })
+        hero.addView(space(8))
+        hero.addView(actionButton("Enable notification access") {
+            startActivity(Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"))
+        })
         content.addView(hero)
         sectionTitle("At a glance")
         val status = card()
