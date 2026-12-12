@@ -1,13 +1,16 @@
 # Native Island
 
-A fresh Android Dynamic Island project built with Kotlin and Jetpack Compose.
+A lightweight Android Dynamic Island project built with Kotlin, native Android Views, and custom Canvas drawing.
 
 ## Project status
 
 **Stage 1 — project foundation**
 
 - Android application skeleton
-- Kotlin + Jetpack Compose
+- Kotlin + native Android View system
+- Custom Canvas rendering for the starter screen
+- No Jetpack Compose or Compose dependencies
+- No AndroidX UI dependencies
 - Minimum Android version: Android 10 (API 29)
 - GitHub Actions debug APK build
 - No island behavior has been implemented yet
