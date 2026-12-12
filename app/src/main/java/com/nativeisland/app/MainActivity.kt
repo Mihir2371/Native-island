@@ -5,7 +5,6 @@ import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.provider.Settings
-import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
@@ -35,10 +34,16 @@ class MainActivity : Activity() {
 
         root.addView(text("Island style", 17f, Color.WHITE, true))
         val styles = RadioGroup(this).apply { orientation = RadioGroup.VERTICAL }
+        val selectedShape = prefs.getInt(
+            IslandAccessibilityService.KEY_SHAPE,
+            IslandAccessibilityService.SHAPE_PILL
+        ).takeIf {
+            it == IslandAccessibilityService.SHAPE_PILL ||
+                it == IslandAccessibilityService.SHAPE_IPHONE
+        } ?: IslandAccessibilityService.SHAPE_PILL
         val styleOptions = listOf(
             "Dynamic Island pill" to IslandAccessibilityService.SHAPE_PILL,
-            "iPhone 13-style notch" to IslandAccessibilityService.SHAPE_IPHONE,
-            "Waterdrop notch" to IslandAccessibilityService.SHAPE_WATERDROP
+            "iPhone 13-style notch" to IslandAccessibilityService.SHAPE_IPHONE
         )
         styleOptions.forEach { (label, value) ->
             val radio = RadioButton(this).apply {
@@ -47,13 +52,17 @@ class MainActivity : Activity() {
                 textSize = 15f
                 setTextColor(Color.WHITE)
                 buttonTintList = android.content.res.ColorStateList.valueOf(0xFFB8B8C0.toInt())
-                isChecked = prefs.getInt(IslandAccessibilityService.KEY_SHAPE, IslandAccessibilityService.SHAPE_PILL) == value
+                isChecked = selectedShape == value
             }
             styles.addView(radio)
         }
         styles.setOnCheckedChangeListener { _, checkedId ->
-            prefs.edit().putInt(IslandAccessibilityService.KEY_SHAPE, checkedId).apply()
-            refreshOverlay()
+            if (checkedId == IslandAccessibilityService.SHAPE_PILL ||
+                checkedId == IslandAccessibilityService.SHAPE_IPHONE
+            ) {
+                prefs.edit().putInt(IslandAccessibilityService.KEY_SHAPE, checkedId).apply()
+                refreshOverlay()
+            }
         }
         root.addView(styles)
         root.addView(spacer(12))

@@ -23,7 +23,6 @@ class IslandAccessibilityService : AccessibilityService() {
 
         const val SHAPE_PILL = 1
         const val SHAPE_IPHONE = 2
-        const val SHAPE_WATERDROP = 3
     }
 
     private lateinit var windowManager: WindowManager

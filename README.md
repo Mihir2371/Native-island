@@ -5,7 +5,7 @@ A lightweight Android Dynamic Island project built with Kotlin, native Android V
 ## Current stage — floating island foundation
 
 - Accessibility overlay using Android's `TYPE_ACCESSIBILITY_OVERLAY`
-- Dynamic Island pill, iPhone 13-style notch, and waterdrop notch shapes
+- Dynamic Island pill and iPhone 13-style notch with straight vertical side edges
 - Customizable width and height
 - Customizable horizontal and vertical position
 - Settings persist using SharedPreferences and update the overlay live
