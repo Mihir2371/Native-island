@@ -2,32 +2,25 @@
 
 A lightweight Android Dynamic Island project built with Kotlin, native Android Views, and custom Canvas drawing.
 
-## Current stage — floating island foundation
+## Current functionality
 
-- Accessibility overlay using Android's `TYPE_ACCESSIBILITY_OVERLAY`
-- Dynamic Island pill and iPhone 13-style notch with straight vertical side edges
-- Customizable width and height
-- Customizable horizontal and vertical position
-- Settings persist using SharedPreferences and update the overlay live
-- No Jetpack Compose or AndroidX UI dependencies
+- Accessibility overlay with Dynamic Island pill and iPhone 13-style notch
+- Customizable island width, height, and position
+- Optional notification previews in a temporary expanded island card
+- Notification previews use Android's NotificationListenerService and require the user to grant Notification access
+- No Jetpack Compose, root access, or Shizuku required
 - Minimum Android version: Android 10 (API 29)
-- GitHub Actions debug APK build
 
-## Enable the overlay
+## Enable Native Island
 
 1. Install the APK and open Native Island.
-2. Choose the shape, size, and position.
-3. Tap **Enable / manage accessibility service**.
-4. Enable **Native Island overlay** in Android Accessibility settings.
+2. Enable **Native Island overlay** in Android Accessibility settings.
+3. Enable **Native Island notifications** in Android Notification access settings.
 
-The accessibility service is only used to host the overlay. It does not retrieve window content, inspect accessibility events, or perform gestures. Android requires the user to enable the service manually.
+Both permissions are separate. The accessibility service hosts the floating overlay; notification access reads posted notification title and text so the app can show a short preview. You can revoke either permission at any time in Android settings.
+
+Notification previews appear for about 4.5 seconds. This first version is display-only; tapping notifications or replying from the island is not implemented yet.
 
 ## Build an APK
 
-Every push to `main`, pull request targeting `main`, or manual workflow dispatch runs the Android build.
-
-To download the APK:
-
-1. Open the repository's **Actions** tab.
-2. Open the latest **Android CI** run.
-3. Download the `native-island-debug-apk` artifact.
+Every push to `main`, pull request targeting `main`, or manual workflow dispatch runs the Android build. Download the `native-island-debug-apk` artifact from the latest successful run in the Actions tab.

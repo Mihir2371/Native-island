@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.graphics.PixelFormat
-import android.os.Build
+import android.os.Build\nimport android.os.Handler\nimport android.os.Looper
 import android.view.Gravity
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
@@ -14,7 +14,7 @@ import android.view.accessibility.AccessibilityEvent
 class IslandAccessibilityService : AccessibilityService() {
     companion object {
         const val PREFS = "native_island_settings"
-        const val ACTION_REFRESH = "com.nativeisland.app.REFRESH_ISLAND"
+        const val ACTION_REFRESH = "com.nativeisland.app.REFRESH_ISLAND"\n        const val ACTION_NOTIFICATION = "com.nativeisland.app.SHOW_NOTIFICATION"\n        const val EXTRA_APP = "notification_app"\n        const val EXTRA_TITLE = "notification_title"\n        const val EXTRA_TEXT = "notification_text"
         const val KEY_SHAPE = "shape"
         const val KEY_WIDTH = "width"
         const val KEY_HEIGHT = "height"
@@ -28,7 +28,7 @@ class IslandAccessibilityService : AccessibilityService() {
     private lateinit var windowManager: WindowManager
     private var islandView: IslandOverlayView? = null
     private var layoutParams: WindowManager.LayoutParams? = null
-    private var receiverRegistered = false
+    private var receiverRegistered = false\n    private val handler = Handler(Looper.getMainLooper())\n    private val clearNotification = Runnable { islandView?.clearNotification(); updateIsland() }
 
     private val refreshReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -39,7 +39,7 @@ class IslandAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
-        val filter = IntentFilter(ACTION_REFRESH)
+        val filter = IntentFilter().apply { addAction(ACTION_REFRESH); addAction(ACTION_NOTIFICATION) }
         if (Build.VERSION.SDK_INT >= 33) {
             registerReceiver(refreshReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
         } else {
@@ -102,7 +102,7 @@ class IslandAccessibilityService : AccessibilityService() {
     override fun onInterrupt() = Unit
 
     override fun onDestroy() {
-        if (receiverRegistered) {
+        handler.removeCallbacks(clearNotification)\n        if (receiverRegistered) {
             try {
                 unregisterReceiver(refreshReceiver)
             } catch (_: Exception) {

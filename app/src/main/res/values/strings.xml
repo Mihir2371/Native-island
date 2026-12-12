@@ -2,4 +2,4 @@
 <resources>
     <string name="app_name">Native Island</string>
     <string name="island_accessibility_description">Displays the Native Island overlay. It does not read screen content or perform gestures.</string>
-</resources>
+    <string name="island_notification_listener_description">Shows brief previews of notifications in the Native Island overlay.</string>\n</resources>

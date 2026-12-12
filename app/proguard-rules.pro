@@ -1,1 +1,0 @@
-# Native Island ProGuard rules.
