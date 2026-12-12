@@ -20,7 +20,6 @@ import android.os.Handler
 import android.os.PowerManager
 import android.provider.Settings
 import android.net.wifi.WifiManager
-import android.hardware.usb.UsbManager
 
 class IslandEventMonitor(private val context: Context, private val onEvent: (String, String, String) -> Unit) {
     private val handler = Handler(context.mainLooper)
@@ -76,8 +75,8 @@ class IslandEventMonitor(private val context: Context, private val onEvent: (Str
                     val enabled = notificationManager.currentInterruptionFilter != NotificationManager.INTERRUPTION_FILTER_ALL
                     event("Do Not Disturb", if (enabled) "Do Not Disturb on" else "Do Not Disturb off", if (enabled) "Interruptions are silenced" else "Interruptions are allowed", "☾")
                 }
-                UsbManager.ACTION_USB_DEVICE_ATTACHED -> event("USB", "USB connected", "A USB device was connected", "⌁")
-                UsbManager.ACTION_USB_DEVICE_DETACHED -> event("USB", "USB disconnected", "A USB device was disconnected", "⌁")
+                "android.hardware.usb.action.USB_DEVICE_ATTACHED" -> event("USB", "USB connected", "A USB device was connected", "⌁")
+                "android.hardware.usb.action.USB_DEVICE_DETACHED" -> event("USB", "USB disconnected", "A USB device was disconnected", "⌁")
                 "android.hardware.usb.action.USB_STATE" -> if (intent.getBooleanExtra("connected", false)) event("USB", "USB connected", "USB connection detected", "⌁")
                 "android.net.wifi.WIFI_AP_STATE_CHANGED" -> {
                     val state = intent.getIntExtra("wifi_state", 0)
