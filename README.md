@@ -1,0 +1,29 @@
+# Native Island
+
+A fresh Android Dynamic Island project built with Kotlin and Jetpack Compose.
+
+## Project status
+
+**Stage 1 — project foundation**
+
+- Android application skeleton
+- Kotlin + Jetpack Compose
+- Minimum Android version: Android 10 (API 29)
+- GitHub Actions debug APK build
+- No island behavior has been implemented yet
+
+## Build an APK
+
+Every push to `main`, pull request targeting `main`, or manual workflow dispatch runs the Android build.
+
+To download the APK:
+
+1. Open the repository's **Actions** tab.
+2. Open the latest **Android CI** run.
+3. Download the `native-island-debug-apk` artifact.
+
+The artifact contains `app-debug.apk`.
+
+## Development approach
+
+Features will be added in small, verifiable stages. The planned overlay approach uses Android's Accessibility Service overlay APIs and does not require root or Shizuku.
