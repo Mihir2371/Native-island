@@ -2,18 +2,25 @@
 
 A lightweight Android Dynamic Island project built with Kotlin, native Android Views, and custom Canvas drawing.
 
-## Project status
+## Current stage — floating island foundation
 
-**Stage 1 — project foundation**
-
-- Android application skeleton
-- Kotlin + native Android View system
-- Custom Canvas rendering for the starter screen
-- No Jetpack Compose or Compose dependencies
-- No AndroidX UI dependencies
+- Accessibility overlay using Android's `TYPE_ACCESSIBILITY_OVERLAY`
+- Dynamic Island pill, iPhone 13-style notch, and waterdrop notch shapes
+- Customizable width and height
+- Customizable horizontal and vertical position
+- Settings persist using SharedPreferences and update the overlay live
+- No Jetpack Compose or AndroidX UI dependencies
 - Minimum Android version: Android 10 (API 29)
 - GitHub Actions debug APK build
-- No island behavior has been implemented yet
+
+## Enable the overlay
+
+1. Install the APK and open Native Island.
+2. Choose the shape, size, and position.
+3. Tap **Enable / manage accessibility service**.
+4. Enable **Native Island overlay** in Android Accessibility settings.
+
+The accessibility service is only used to host the overlay. It does not retrieve window content, inspect accessibility events, or perform gestures. Android requires the user to enable the service manually.
 
 ## Build an APK
 
@@ -24,9 +31,3 @@ To download the APK:
 1. Open the repository's **Actions** tab.
 2. Open the latest **Android CI** run.
 3. Download the `native-island-debug-apk` artifact.
-
-The artifact contains `app-debug.apk`.
-
-## Development approach
-
-Features will be added in small, verifiable stages. The planned overlay approach uses Android's Accessibility Service overlay APIs and does not require root or Shizuku.
