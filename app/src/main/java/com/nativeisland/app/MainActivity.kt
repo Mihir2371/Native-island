@@ -18,6 +18,7 @@ import android.widget.RadioGroup
 import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.TextView
+import android.widget.Switch
 
 class MainActivity : Activity() {
     private val prefs by lazy { getSharedPreferences(IslandAccessibilityService.PREFS, MODE_PRIVATE) }
@@ -227,6 +228,41 @@ class MainActivity : Activity() {
         divider(positionCard)
         addSetting(positionCard, "Vertical offset from top", IslandAccessibilityService.KEY_Y, 0, 180, 0)
         content.addView(positionCard)
+        sectionTitle("Behavior")
+        val behaviorCard = card()
+        val autoExpand = Switch(this).apply {
+            text = "Auto-expand for notifications"
+            textSize = 15f
+            setTextColor(white)
+            isChecked = prefs.getBoolean(IslandAccessibilityService.KEY_AUTO_EXPAND, true)
+            setOnCheckedChangeListener { _, checked -> prefs.edit().putBoolean(IslandAccessibilityService.KEY_AUTO_EXPAND, checked).apply() }
+        }
+        behaviorCard.addView(autoExpand)
+        behaviorCard.addView(space(8))
+        behaviorCard.addView(label("Automatically expand the island when a supported notification popup arrives.", 13f, muted))
+        behaviorCard.addView(space(14))
+        val timerLabel = label("", 14f, white, true)
+        behaviorCard.addView(timerLabel)
+        val timerSeek = SeekBar(this).apply {
+            max = 18
+            progress = (prefs.getInt(IslandAccessibilityService.KEY_COLLAPSE_TENTHS, 45).coerceIn(10, 100) - 10) / 5
+            progressTintList = ColorStateList.valueOf(primary)
+            thumbTintList = ColorStateList.valueOf(primary)
+        }
+        fun updateTimer(progress: Int) {
+            val tenths = 10 + progress * 5
+            timerLabel.text = "Auto-collapse delay: " + (tenths / 10) + "." + (tenths % 10) + " s"
+            prefs.edit().putInt(IslandAccessibilityService.KEY_COLLAPSE_TENTHS, tenths).apply()
+        }
+        updateTimer(timerSeek.progress)
+        timerSeek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(bar: SeekBar?, progress: Int, fromUser: Boolean) { if (fromUser) updateTimer(progress) }
+            override fun onStartTrackingTouch(bar: SeekBar?) = Unit
+            override fun onStopTrackingTouch(bar: SeekBar?) = Unit
+        })
+        behaviorCard.addView(timerSeek, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)))
+        behaviorCard.addView(label("Choose from 1 to 10 seconds in 0.5-second steps.", 12f, muted))
+        content.addView(behaviorCard)
         content.addView(space(10))
         content.addView(label("Changes are saved automatically and applied to the overlay.", 13f, muted))
     }

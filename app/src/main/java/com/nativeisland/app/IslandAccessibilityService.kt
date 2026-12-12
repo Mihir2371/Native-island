@@ -26,6 +26,8 @@ class IslandAccessibilityService : AccessibilityService() {
         const val KEY_HEIGHT = "height"
         const val KEY_X = "offset_x"
         const val KEY_Y = "offset_y"
+        const val KEY_AUTO_EXPAND = "auto_expand"
+        const val KEY_COLLAPSE_TENTHS = "collapse_tenths"
 
         const val SHAPE_PILL = 1
         const val SHAPE_IPHONE = 2
@@ -44,10 +46,14 @@ class IslandAccessibilityService : AccessibilityService() {
                 val app = intent.getStringExtra(EXTRA_APP).orEmpty()
                 val title = intent.getStringExtra(EXTRA_TITLE).orEmpty()
                 val text = intent.getStringExtra(EXTRA_TEXT).orEmpty()
-                islandView?.showNotification(app, title, text)
-                handler.removeCallbacks(clearNotification)
-                updateIsland()
-                handler.postDelayed(clearNotification, 4500L)
+                val preferences = getSharedPreferences(PREFS, MODE_PRIVATE)
+                if (preferences.getBoolean(KEY_AUTO_EXPAND, true)) {
+                    islandView?.showNotification(app, title, text)
+                    handler.removeCallbacks(clearNotification)
+                    updateIsland()
+                    val tenths = preferences.getInt(KEY_COLLAPSE_TENTHS, 45).coerceIn(10, 100)
+                    handler.postDelayed(clearNotification, tenths * 100L)
+                }
             } else {
                 updateIsland()
             }
