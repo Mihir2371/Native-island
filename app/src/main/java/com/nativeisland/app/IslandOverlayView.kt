@@ -47,7 +47,7 @@ class IslandOverlayView(context: Context) : View(context) {
         paint.color = 0xFF202127.toInt()
         canvas.drawRoundRect(0f, 0f, w, h, dp(26).toFloat(), dp(26).toFloat(), paint)
         paint.color = 0xFF484A54.toInt(); paint.style = Paint.Style.STROKE; paint.strokeWidth = dp(1).toFloat()
-        canvas.drawRoundRect(dp(0.5f), dp(0.5f), w - dp(0.5f), h - dp(0.5f), dp(26).toFloat(), dp(26).toFloat(), paint)
+        canvas.drawRoundRect(dp(0.5f).toFloat(), dp(0.5f).toFloat(), w - dp(0.5f).toFloat(), h - dp(0.5f).toFloat(), dp(26).toFloat(), dp(26).toFloat(), paint)
         paint.style = Paint.Style.FILL
         val left = dp(18).toFloat()
         canvas.drawText(appName.ifBlank { "Notification" }, left, dp(27).toFloat(), detailPaint)
